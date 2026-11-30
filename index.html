@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Natal! 🎄</title>
+  <meta name="description" content="Um site natalino com contagem regressiva, árvore interativa, calendário do Advento, carta ao Papai Noel, amigo secreto e muito mais." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="neve" aria-hidden="true"></canvas>
+
+  <!-- Varal de luzinhas -->
+  <div class="varal" id="varal" aria-hidden="true"></div>
+
+  <nav class="menu">
+    <a href="#contagem">⏳ Contagem</a>
+    <a href="#arvore">🎄 Árvore</a>
+    <a href="#advento">📅 Advento</a>
+    <a href="#carta">✉️ Carta</a>
+    <a href="#amigo">🎁 Amigo Secreto</a>
+    <a href="#cartao">💌 Cartão</a>
+    <a href="#lista">✅ Lista</a>
+    <button id="btnMusica" class="btn-musica" title="Tocar música natalina">🔔 Música</button>
+  </nav>
+
+  <header class="hero">
+    <div class="enfeite-topo" aria-hidden="true">🎀</div>
+    <h1 class="titulo">Feliz Natal!</h1>
+    <p class="subtitulo">Que a magia do Natal ilumine sua casa e seu coração ✨</p>
+    <div class="hero-icones" aria-hidden="true">
+      <span>🎅</span><span>🦌</span><span>⛄</span><span>🎁</span><span>🔔</span><span>🕯️</span>
+    </div>
+    <a class="botao" href="#contagem">Começar a festa 🎉</a>
+  </header>
+
+  <main>
+    <!-- CONTAGEM REGRESSIVA -->
+    <section id="contagem" class="secao">
+      <h2>⏳ Contagem Regressiva para o Natal</h2>
+      <p id="mensagemContagem" class="destaque"></p>
+      <div class="contagem">
+        <div class="bloco"><span id="dias">0</span><small>dias</small></div>
+        <div class="bloco"><span id="horas">0</span><small>horas</small></div>
+        <div class="bloco"><span id="minutos">0</span><small>minutos</small></div>
+        <div class="bloco"><span id="segundos">0</span><small>segundos</small></div>
+      </div>
+    </section>
+
+    <!-- ÁRVORE INTERATIVA -->
+    <section id="arvore" class="secao">
+      <h2>🎄 Monte Sua Árvore de Natal</h2>
+      <p>Escolha um enfeite e clique na árvore para pendurá-lo. Depois acenda as luzes!</p>
+      <div class="arvore-painel">
+        <div class="paleta" id="paleta">
+          <button class="enfeite-opcao ativo" data-enfeite="🔴">🔴</button>
+          <button class="enfeite-opcao" data-enfeite="🟡">🟡</button>
+          <button class="enfeite-opcao" data-enfeite="🔵">🔵</button>
+          <button class="enfeite-opcao" data-enfeite="🍬">🍬</button>
+          <button class="enfeite-opcao" data-enfeite="🎁">🎁</button>
+          <button class="enfeite-opcao" data-enfeite="🔔">🔔</button>
+          <button class="enfeite-opcao" data-enfeite="❄️">❄️</button>
+          <button class="enfeite-opcao" data-enfeite="🍪">🍪</button>
+          <button class="enfeite-opcao" data-enfeite="🎀">🎀</button>
+        </div>
+        <div class="arvore-area" id="arvoreArea">
+          <div class="estrela" id="estrela" title="Clique na estrela!">⭐</div>
+          <svg class="arvore-svg" viewBox="0 0 300 380" id="arvoreSvg">
+            <defs>
+              <linearGradient id="verde" x1="0" x2="1">
+                <stop offset="0" stop-color="#0b5d2a" />
+                <stop offset="0.5" stop-color="#1a8a3f" />
+                <stop offset="1" stop-color="#0b5d2a" />
+              </linearGradient>
+            </defs>
+            <polygon points="150,20 230,130 70,130" fill="url(#verde)" />
+            <polygon points="150,80 260,220 40,220" fill="url(#verde)" />
+            <polygon points="150,160 290,320 10,320" fill="url(#verde)" />
+            <rect x="128" y="320" width="44" height="50" rx="4" fill="#6b3b1f" />
+            <path d="M80,125 Q150,150 220,125" stroke="#ffd700" stroke-width="3" fill="none" stroke-dasharray="6 5" />
+            <path d="M60,215 Q150,245 240,215" stroke="#ffd700" stroke-width="3" fill="none" stroke-dasharray="6 5" />
+            <path d="M30,315 Q150,350 270,315" stroke="#ffd700" stroke-width="3" fill="none" stroke-dasharray="6 5" />
+          </svg>
+          <div id="luzesArvore" class="luzes-arvore"></div>
+          <div id="enfeitesArvore"></div>
+          <div class="presentes" aria-hidden="true">🎁🎁🎁</div>
+        </div>
+      </div>
+      <div class="acoes">
+        <button class="botao" id="btnLuzes">💡 Acender luzes</button>
+        <button class="botao secundario" id="btnAleatorio">🎲 Enfeitar sozinho</button>
+        <button class="botao secundario" id="btnLimpar">🧹 Limpar árvore</button>
+      </div>
+    </section>
+
+    <!-- CALENDÁRIO DO ADVENTO -->
+    <section id="advento" class="secao">
+      <h2>📅 Calendário do Advento</h2>
+      <p>Uma surpresa por dia de 1º a 24 de dezembro. Só vale abrir a portinha quando o dia chegar! 😉</p>
+      <div class="advento" id="adventoGrade"></div>
+    </section>
+
+    <!-- CARTA AO PAPAI NOEL -->
+    <section id="carta" class="secao">
+      <h2>✉️ Carta ao Papai Noel</h2>
+      <div class="carta-papel">
+        <label>Querido Papai Noel, meu nome é
+          <input type="text" id="cartaNome" placeholder="seu nome" maxlength="40" />
+        </label>
+        <label>Este ano eu me comportei…
+          <select id="cartaComportamento">
+            <option value="muito bem">muito bem 😇</option>
+            <option value="bem">bem 🙂</option>
+            <option value="mais ou menos">mais ou menos 😅</option>
+            <option value="nem tanto">nem tanto… 😬</option>
+          </select>
+        </label>
+        <label>E de presente eu gostaria de:
+          <textarea id="cartaPedido" rows="4" placeholder="Escreva aqui seus pedidos…"></textarea>
+        </label>
+        <div class="acoes">
+          <button class="botao" id="btnEnviarCarta">🛷 Enviar para o Polo Norte</button>
+        </div>
+        <p id="cartaResposta" class="resposta"></p>
+      </div>
+    </section>
+
+    <!-- AMIGO SECRETO -->
+    <section id="amigo" class="secao">
+      <h2>🎁 Sorteio do Amigo Secreto</h2>
+      <p>Adicione os participantes (mínimo 3) e faça o sorteio. Cada pessoa vê o seu amigo secreto individualmente.</p>
+      <form id="formAmigo" class="linha-form">
+        <input type="text" id="amigoNome" placeholder="Nome do participante" maxlength="30" />
+        <button class="botao" type="submit">➕ Adicionar</button>
+      </form>
+      <ul id="amigoLista" class="chips"></ul>
+      <div class="acoes">
+        <button class="botao" id="btnSortear">🎲 Sortear</button>
+        <button class="botao secundario" id="btnResetAmigo">🔄 Recomeçar</button>
+      </div>
+      <div id="amigoResultado" class="amigo-resultado"></div>
+    </section>
+
+    <!-- CARTÃO DE NATAL -->
+    <section id="cartao" class="secao">
+      <h2>💌 Gerador de Cartão de Natal</h2>
+      <div class="cartao-grid">
+        <div class="cartao-form">
+          <label>Para: <input type="text" id="cartaoPara" placeholder="Vovó" maxlength="30" /></label>
+          <label>De: <input type="text" id="cartaoDe" placeholder="Seu nome" maxlength="30" /></label>
+          <label>Tema:
+            <select id="cartaoTema">
+              <option value="vermelho">Vermelho clássico</option>
+              <option value="verde">Floresta verde</option>
+              <option value="azul">Noite de neve</option>
+              <option value="dourado">Dourado elegante</option>
+            </select>
+          </label>
+          <div class="acoes">
+            <button class="botao" id="btnNovaMensagem">✨ Nova mensagem</button>
+            <button class="botao secundario" id="btnCopiarCartao">📋 Copiar texto</button>
+          </div>
+        </div>
+        <div class="cartao vermelho" id="cartaoVisual">
+          <div class="cartao-topo">🎄 Feliz Natal 🎄</div>
+          <p class="cartao-para">Para: <strong id="cvPara">Você</strong></p>
+          <p class="cartao-msg" id="cvMsg"></p>
+          <p class="cartao-de">Com carinho, <strong id="cvDe">alguém especial</strong></p>
+          <div class="cartao-rodape">❄️ 🎁 🔔 ⭐ 🦌</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTA DE PREPARATIVOS -->
+    <section id="lista" class="secao">
+      <h2>✅ Lista de Preparativos da Ceia</h2>
+      <form id="formLista" class="linha-form">
+        <input type="text" id="listaItem" placeholder="Ex.: comprar panetone" maxlength="60" />
+        <button class="botao" type="submit">➕ Adicionar</button>
+      </form>
+      <div class="progresso"><div id="barraProgresso"></div></div>
+      <p id="textoProgresso" class="pequeno"></p>
+      <ul id="listaPreparativos" class="lista"></ul>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="secao">
+      <h2>🧠 Quiz Natalino</h2>
+      <div id="quizBox" class="quiz"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>🎅 Ho ho ho! Feito com 💚 e ❤️ para o Natal 🎄</p>
+    <p class="pequeno">Dica: digite <strong>“noel”</strong> no teclado para uma surpresa 🦌</p>
+  </footer>
+
+  <div id="treno" class="treno" aria-hidden="true">🛷🦌🦌🦌</div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
