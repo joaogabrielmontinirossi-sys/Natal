@@ -2,6 +2,8 @@
 
 Um site natalino bem enfeitado, feito só com HTML, CSS e JavaScript (sem dependências).
 
+🌐 **Acesse o site:** https://joaogabrielmontinirossi-sys.github.io/Natal/
+
 ## ✨ Funções
 
 - ❄️ **Neve caindo** e **varal de luzinhas** piscando no topo
@@ -20,4 +22,5 @@ Tudo o que você faz (árvore, carta, lista, amigos, portinhas abertas) fica sal
 
 ## ▶️ Como abrir
 
-Basta abrir o arquivo `index.html` no navegador. Para publicar, ative o **GitHub Pages** do repositório (Settings → Pages → branch).
+- **Online:** https://joaogabrielmontinirossi-sys.github.io/Natal/ (publicado pelo GitHub Pages a partir do branch `gh-pages`)
+- **No computador:** basta abrir o arquivo `index.html` no navegador.
